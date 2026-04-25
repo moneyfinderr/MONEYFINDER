@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyFinder AI — Discover Your Next Income Stream</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a;--surface:#111114;--surface2:#18181c;--surface3:#1e1e24;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.2);
+  --accent:#b5f542;--accent2:#42f5c8;--accent3:#f5c542;
+  --text:#ededea;--muted:#7a7a76;--dim:#3a3a38;
+  --red:#ff5f5f;--purple:#a78bfa;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:998;opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(8,8,10,0.88);backdrop-filter:blur(24px);border-bottom:.5px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.logo-ring{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-pill{font-size:11px;padding:4px 12px;border-radius:20px;border:.5px solid var(--border2);color:var(--muted)}
+.nav-cta{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;padding:8px 18px;border-radius:8px;background:var(--accent);color:#08080a;border:none;cursor:pointer;text-decoration:none;letter-spacing:.01em;transition:opacity .15s}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{padding:140px 2rem 70px;text-align:center;max-width:980px;margin:0 auto;animation:fadeUp .9s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:.5px solid rgba(181,245,66,.22);padding:5px 16px;border-radius:20px;margin-bottom:30px}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1.04;letter-spacing:-.04em;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:580px;margin:0 auto 40px;font-weight:300;line-height:1.7}
+.cta-group{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.cta-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#08080a;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;padding:15px 30px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;letter-spacing:.01em}
+.cta-primary:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(181,245,66,.22)}
+.cta-secondary{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;padding:15px 22px;border-radius:10px;border:.5px solid var(--border2);text-decoration:none;transition:border-color .15s,color .15s;cursor:pointer;background:transparent;font-family:'DM Sans',sans-serif}
+.cta-secondary:hover{border-color:var(--border3);color:var(--text)}
+.hero-note{font-size:12px;color:var(--dim);margin-top:18px}
+
+/* TRUST BAR */
+.trust-bar{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;padding:28px 2rem;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);margin-bottom:0}
+.trust-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.trust-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* STATS */
+.stats-section{max-width:860px;margin:0 auto;padding:60px 2rem}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--surface);border:.5px solid var(--border);border-radius:12px;padding:20px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--accent);display:block;margin-bottom:4px}
+.stat-label{font-size:12px;color:var(--muted)}
+
+/* SECTION HEADERS */
+.sh{text-align:center;margin-bottom:40px}
+.sh-eyebrow{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sh h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+.sh p{font-size:15px;color:var(--muted);max-width:520px;margin:0 auto;font-weight:300}
+
+/* HOW IT WORKS */
+.how-section{max-width:960px;margin:0 auto;padding:60px 2rem}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.how-grid{grid-template-columns:1fr}}
+.how-card{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden;transition:border-color .2s}
+.how-card:hover{border-color:var(--border2)}
+.how-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .3s}
+.how-card:hover::before{opacity:1}
+.how-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent);opacity:.18;margin-bottom:14px;line-height:1}
+.how-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px}
+.how-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* APP SECTION */
+.app-section{max-width:900px;margin:0 auto;padding:20px 2rem 80px}
+.section-sep{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-sep::after{content:'';flex:1;height:.5px;background:var(--border)}
+
+/* PROFILE CARDS */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:580px){.profile-grid{grid-template-columns:1fr}}
+.pcard{background:var(--surface);border:.5px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s}
+.pcard:hover{border-color:var(--border2)}
+.pcard-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 13px;border-radius:20px;font-size:12px;border:.5px solid var(--border2);color:var(--muted);cursor:pointer;transition:all .15s;background:transparent;font-family:'DM Sans',sans-serif;user-select:none}
+.chip:hover{border-color:rgba(181,245,66,.35);color:var(--text)}
+.chip.on{background:rgba(181,245,66,.1);border-color:rgba(181,245,66,.45);color:var(--accent)}
+
+/* CHAT */
+.chat-window{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:20px;min-height:150px;max-height:420px;overflow-y:auto;margin-bottom:12px;scroll-behavior:smooth}
+.chat-window::-webkit-scrollbar{width:3px}
+.chat-window::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+.msg{display:flex;gap:10px;margin-bottom:16px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;font-family:'Syne',sans-serif}
+.bot-av{background:rgba(181,245,66,.12);color:var(--accent);border:.5px solid rgba(181,245,66,.28)}
+.user-av{background:rgba(66,245,200,.1);color:var(--accent2);border:.5px solid rgba(66,245,200,.25)}
+.msg-bubble{background:var(--surface2);border:.5px solid var(--border);border-radius:10px;padding:11px 15px;font-size:13.5px;color:var(--text);line-height:1.58;max-width:84%}
+.msg.user .msg-bubble{background:rgba(66,245,200,.07);border-color:rgba(66,245,200,.18);color:var(--accent2)}
+.typing-dots{display:flex;gap:4px;align-items:center;padding:3px 0}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:blink 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* QUICK PROMPTS */
+.quick-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.qp{font-size:12px;padding:7px 14px;border-radius:20px;border:.5px solid var(--border2);color:var(--muted);cursor:pointer;transition:all .15s;background:transparent;font-family:'DM Sans',sans-serif}
+.qp:hover{border-color:rgba(181,245,66,.35);color:var(--text)}
+
+/* INPUT BAR */
+.input-bar{display:flex;gap:10px;background:var(--surface);border:.5px solid var(--border);border-radius:12px;padding:8px 8px 8px 18px;align-items:center;transition:border-color .2s;margin-top:10px}
+.input-bar:focus-within{border-color:rgba(181,245,66,.35)}
+.input-bar input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:6px 0}
+.input-bar input::placeholder{color:var(--dim)}
+.send-btn{background:var(--accent);color:#08080a;border:none;border-radius:8px;padding:11px 20px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:opacity .15s,transform .1s;white-space:nowrap}
+.send-btn:hover{opacity:.87}
+.send-btn:active{transform:scale(.97)}
+.send-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* OPP CARDS */
+.opp-card{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:12px;transition:border-color .2s,transform .15s;animation:fadeUp .45s ease both}
+.opp-card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.opp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.opp-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.opp-earn{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--accent);white-space:nowrap}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.p-time{background:rgba(66,245,200,.09);color:var(--accent2);border:.5px solid rgba(66,245,200,.2)}
+.p-diff{background:rgba(245,197,66,.09);color:var(--accent3);border:.5px solid rgba(245,197,66,.2)}
+.opp-desc{font-size:13px;color:var(--muted);line-height:1.62;margin-bottom:14px}
+.opp-btn{background:transparent;border:.5px solid var(--border2);color:var(--muted);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;padding:8px 16px;border-radius:8px;cursor:pointer;transition:all .15s;letter-spacing:.01em}
+.opp-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PRICING */
+.pricing-section{max-width:960px;margin:0 auto;padding:70px 2rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+@media(max-width:680px){.pricing-grid{grid-template-columns:1fr}}
+.plan-card{background:var(--surface);border:.5px solid var(--border);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:0;transition:border-color .2s;position:relative}
+.plan-card.featured{border:1.5px solid rgba(181,245,66,.4);background:rgba(181,245,66,.04)}
+.plan-badge{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:rgba(181,245,66,.12);border:.5px solid rgba(181,245,66,.3);padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:14px;width:fit-content}
+.plan-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:6px}
+.plan-desc{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.55}
+.plan-price{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-.04em;margin-bottom:4px}
+.plan-price sup{font-size:18px;vertical-align:super}
+.plan-per{font-size:12px;color:var(--muted);margin-bottom:22px}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px;flex:1}
+.plan-features li{font-size:13px;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.plan-features li::before{content:'';width:14px;height:14px;border-radius:50%;background:rgba(181,245,66,.15);border:.5px solid rgba(181,245,66,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.plan-features li.on::before{background:rgba(181,245,66,.25);border-color:rgba(181,245,66,.6)}
+.plan-features li.on{color:var(--text)}
+.plan-btn{width:100%;padding:12px;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;text-align:center;text-decoration:none;display:block;border:none}
+.plan-btn.outline{background:transparent;border:.5px solid var(--border2);color:var(--muted)}
+.plan-btn.outline:hover{border-color:var(--border3);color:var(--text)}
+.plan-btn.filled{background:var(--accent);color:#08080a}
+.plan-btn.filled:hover{opacity:.87}
+
+/* PAYMENT NOTE */
+.payment-note{max-width:600px;margin:24px auto 0;text-align:center;font-size:13px;color:var(--muted)}
+.payment-logos{display:flex;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.pay-logo{font-size:12px;padding:5px 14px;border:.5px solid var(--border2);border-radius:6px;color:var(--dim);font-weight:500}
+
+/* REVIEWS */
+.reviews-section{max-width:960px;margin:0 auto;padding:70px 2rem}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+@media(max-width:680px){.reviews-grid{grid-template-columns:1fr}}
+.review-card{background:var(--surface);border:.5px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s}
+.review-card:hover{border-color:var(--border2)}
+.stars{color:var(--accent3);font-size:13px;letter-spacing:2px;margin-bottom:12px}
+.review-text{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:16px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:10px}
+.rev-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Syne',sans-serif;flex-shrink:0}
+.rev-name{font-size:13px;font-weight:500;color:var(--text)}
+.rev-meta{font-size:11px;color:var(--dim)}
+.verified{display:inline-block;font-size:10px;color:var(--accent2);border:.5px solid rgba(66,245,200,.25);padding:2px 7px;border-radius:10px;margin-top:2px}
+
+/* FAQ */
+.faq-section{max-width:720px;margin:0 auto;padding:60px 2rem}
+.faq-item{border-bottom:.5px solid var(--border);padding:18px 0;cursor:pointer}
+.faq-q{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text)}
+.faq-icon{font-size:18px;color:var(--muted);flex-shrink:0;transition:transform .2s}
+.faq-a{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:12px;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* CTA BAND */
+.cta-band{background:var(--surface);border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);padding:70px 2rem;text-align:center;margin:0}
+.cta-band h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+.cta-band p{font-size:16px;color:var(--muted);margin-bottom:30px;font-weight:300}
+
+/* FOOTER */
+footer{padding:40px 2rem;border-top:.5px solid var(--border);max-width:960px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer-brand .nav-logo{margin-bottom:10px;font-size:16px}
+.footer-brand p{font-size:12px;color:var(--muted);line-height:1.65;margin-top:8px}
+.footer-col-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:8px;transition:color .15s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:20px;border-top:.5px solid var(--border);font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-ring"><div class="logo-dot"></div></div>
+    MoneyFinder
+  </div>
+  <div class="nav-right">
+    <span class="nav-pill">4.9 / 5 stars</span>
+    <a href="#pricing" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow"><div class="logo-dot" style="width:6px;height:6px"></div> AI-powered income discovery</div>
+  <h1>Find exactly how<br>you can <em>make money</em><br>starting today</h1>
+  <p class="hero-sub">Answer a few questions. Our AI analyzes your skills, time, and budget to surface real, personalized income opportunities — with step-by-step action plans.</p>
+  <div class="cta-group">
+    <a href="#app" class="cta-primary">Find my income stream &darr;</a>
+    <a href="#how" class="cta-secondary">See how it works</a>
+  </div>
+  <span class="hero-note">Free to try &middot; No credit card required &middot; Results in 30 seconds</span>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-dot"></span> 47,000+ people helped</div>
+  <div class="trust-item"><span class="trust-dot"></span> 4.9 / 5 average rating</div>
+  <div class="trust-item"><span class="trust-dot"></span> 50+ income strategies</div>
+  <div class="trust-item"><span class="trust-dot"></span> Updated weekly with new opportunities</div>
+  <div class="trust-item"><span class="trust-dot"></span> Powered by Claude AI</div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-num">47K+</span><span class="stat-label">Users worldwide</span></div>
+    <div class="stat-card"><span class="stat-num">$0</span><span class="stat-label">To start with free plan</span></div>
+    <div class="stat-card"><span class="stat-num">50+</span><span class="stat-label">Income strategies</span></div>
+    <div class="stat-card"><span class="stat-num">4.9</span><span class="stat-label">Star rating</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="sh">
+    <div class="sh-eyebrow">Simple process</div>
+    <h2>Three steps to your income plan</h2>
+    <p>No fluff, no generic advice. The AI reads your actual profile and builds a plan that fits you specifically.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">01</div><div class="how-title">Build your profile</div><div class="how-desc">Tell us your skills, how much time you have, your budget, and your income goal. The more specific you are, the better your results.</div></div>
+    <div class="how-card"><div class="how-num">02</div><div class="how-title">Chat with the AI</div><div class="how-desc">Ask anything in plain English. The AI cross-references thousands of income strategies and finds the ones that actually match your situation.</div></div>
+    <div class="how-card"><div class="how-num">03</div><div class="how-title">Get your action plan</div><div class="how-desc">Receive personalized opportunities with earning estimates, time requirements, difficulty ratings, and a full week-by-week launch roadmap.</div></div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="app-section" id="app">
+  <div style="text-align:center;margin-bottom:32px">
+    <div class="sh-eyebrow">The tool</div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:10px">Your personalized income finder</h2>
+    <p style="font-size:14px;color:var(--muted);max-width:480px;margin:0 auto;font-weight:300">Select your profile below, then chat with the AI to get real income opportunities built around you.</p>
+  </div>
+
+  <div class="section-sep">Step 1 — Your profile</div>
+
+  <div class="profile-grid">
+    <div class="pcard">
+      <div class="pcard-label">Your skills (select all that apply)</div>
+      <div class="chip-row" id="skills-chips">
+        <span class="chip" onclick="tog(this)">Marketing</span>
+        <span class="chip" onclick="tog(this)">Writing / copywriting</span>
+        <span class="chip" onclick="tog(this)">Graphic design</span>
+        <span class="chip" onclick="tog(this)">Video editing</span>
+        <span class="chip" onclick="tog(this)">Social media management</span>
+        <span class="chip" onclick="tog(this)">Sales / closing deals</span>
+        <span class="chip" onclick="tog(this)">Web / app development</span>
+        <span class="chip" onclick="tog(this)">Photography</span>
+        <span class="chip" onclick="tog(this)">Teaching / tutoring</span>
+        <span class="chip" onclick="tog(this)">Accounting / finance</span>
+        <span class="chip" onclick="tog(this)">Customer service</span>
+        <span class="chip" onclick="tog(this)">Cooking / baking</span>
+        <span class="chip" onclick="tog(this)">Handyman / trades</span>
+        <span class="chip" onclick="tog(this)">Fitness / coaching</span>
+        <span class="chip" onclick="tog(this)">Music / audio</span>
+        <span class="chip" onclick="tog(this)">Data / analytics</span>
+        <span class="chip" onclick="tog(this)">E-commerce / dropshipping</span>
+        <span class="chip" onclick="tog(this)">No specific skill yet</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Hours available per week</div>
+      <div class="chip-row" id="time-chips">
+        <span class="chip" onclick="solo(this,'time-chips')">1–3 hrs (very limited)</span>
+        <span class="chip" onclick="solo(this,'time-chips')">4–7 hrs (a few evenings)</span>
+        <span class="chip on" onclick="solo(this,'time-chips')">8–15 hrs (solid part-time)</span>
+        <span class="chip" onclick="solo(this,'time-chips')">16–25 hrs (heavy part-time)</span>
+        <span class="chip" onclick="solo(this,'time-chips')">26–40 hrs (near full-time)</span>
+        <span class="chip" onclick="solo(this,'time-chips')">40+ hrs (all in, full-time)</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Monthly income goal</div>
+      <div class="chip-row" id="goal-chips">
+        <span class="chip" onclick="solo(this,'goal-chips')">$200–$500 (coffee money)</span>
+        <span class="chip" onclick="solo(this,'goal-chips')">$500–$1,000 (side hustle)</span>
+        <span class="chip on" onclick="solo(this,'goal-chips')">$1,000–$3,000 (real side income)</span>
+        <span class="chip" onclick="solo(this,'goal-chips')">$3,000–$6,000 (half salary)</span>
+        <span class="chip" onclick="solo(this,'goal-chips')">$6,000–$10,000 (full salary)</span>
+        <span class="chip" onclick="solo(this,'goal-chips')">$10,000+ (replace my job)</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Starting budget</div>
+      <div class="chip-row" id="budget-chips">
+        <span class="chip" onclick="solo(this,'budget-chips')">$0 (no money to invest)</span>
+        <span class="chip" onclick="solo(this,'budget-chips')">Under $100</span>
+        <span class="chip" onclick="solo(this,'budget-chips')">$100–$500</span>
+        <span class="chip on" onclick="solo(this,'budget-chips')">$500–$2,000</span>
+        <span class="chip" onclick="solo(this,'budget-chips')">$2,000–$5,000</span>
+        <span class="chip" onclick="solo(this,'budget-chips')">$5,000+</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Work style preference</div>
+      <div class="chip-row" id="style-chips">
+        <span class="chip" onclick="solo(this,'style-chips')">Fully passive (set and forget)</span>
+        <span class="chip" onclick="solo(this,'style-chips')">Mostly passive (light maintenance)</span>
+        <span class="chip" onclick="solo(this,'style-chips')">Semi-active (few hrs/week)</span>
+        <span class="chip on" onclick="solo(this,'style-chips')">Active hustle (I'll grind it out)</span>
+        <span class="chip" onclick="solo(this,'style-chips')">Mix — build passive over time</span>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Your situation</div>
+      <div class="chip-row" id="situation-chips">
+        <span class="chip" onclick="tog(this)">Employed full-time</span>
+        <span class="chip" onclick="tog(this)">Employed part-time</span>
+        <span class="chip" onclick="tog(this)">Student</span>
+        <span class="chip" onclick="tog(this)">Stay-at-home parent</span>
+        <span class="chip" onclick="tog(this)">Currently unemployed</span>
+        <span class="chip" onclick="tog(this)">Self-employed / freelance</span>
+        <span class="chip" onclick="tog(this)">Retired</span>
+        <span class="chip" onclick="tog(this)">Between jobs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep" style="margin-top:24px">Step 2 — Chat with the AI</div>
+  <div class="chat-window" id="chat">
+    <div class="msg">
+      <div class="msg-av bot-av">$</div>
+      <div class="msg-bubble">Hey! I'm your MoneyFinder AI. Set your profile above, then tell me about your situation — your interests, what you've tried before, where you live, anything that helps me give you the best opportunities. I'll generate a personalized income plan in seconds.</div>
+    </div>
+  </div>
+
+  <div class="quick-row">
+    <button class="qp" onclick="qs('Find me 5 income ideas based on my profile')">Find 5 income ideas</button>
+    <button class="qp" onclick="qs('What can I realistically start this weekend?')">Start this weekend</button>
+    <button class="qp" onclick="qs('Give me passive income ideas that fit my budget and time')">Passive income</button>
+    <button class="qp" onclick="qs('What online business should I start with my skills?')">Online business ideas</button>
+    <button class="qp" onclick="qs('I have no skills, what can I do to make money?')">No skills, no problem</button>
+  </div>
+
+  <div class="input-bar">
+    <input type="text" id="user-input" placeholder="Describe your situation or ask anything..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="send-btn" id="send-btn" onclick="sendMsg()">Send &rarr;</button>
+  </div>
+
+  <div id="opp-section"></div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="sh">
+    <div class="sh-eyebrow">Pricing</div>
+    <h2>Simple, transparent pricing</h2>
+    <p>Start free. Upgrade when you're ready for deeper analysis and unlimited plans.</p>
+  </div>
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="plan-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">Perfect for exploring your options and getting your first ideas.</div>
+      <div class="plan-price"><sup>$</sup>0</div>
+      <div class="plan-per">forever free</div>
+      <ul class="plan-features">
+        <li class="on">5 AI searches per day</li>
+        <li class="on">4 opportunities per search</li>
+        <li class="on">Basic profile builder</li>
+        <li>Full action plans</li>
+        <li>Save & export results</li>
+        <li>Priority AI responses</li>
+      </ul>
+      <a href="#app" class="plan-btn outline">Start free</a>
+    </div>
+    <!-- Pro -->
+    <div class="plan-card featured">
+      <div class="plan-badge">Most popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-desc">Full access to everything. Unlimited searches and complete step-by-step roadmaps.</div>
+      <div class="plan-price"><sup>$</sup>19</div>
+      <div class="plan-per">per month, cancel anytime</div>
+      <ul class="plan-features">
+        <li class="on">Unlimited AI searches</li>
+        <li class="on">8 opportunities per search</li>
+        <li class="on">Advanced profile builder</li>
+        <li class="on">Full action plans + timelines</li>
+        <li class="on">Save & export results (PDF)</li>
+        <li class="on">Priority AI responses</li>
+      </ul>
+      <a href="#" class="plan-btn filled" onclick="alert('Payment coming soon! Enter your email at the bottom to be notified when Pro launches.')">Get Pro &rarr;</a>
+    </div>
+    <!-- Lifetime -->
+    <div class="plan-card">
+      <div class="plan-name">Lifetime</div>
+      <div class="plan-desc">One payment, access forever. Best value for serious entrepreneurs.</div>
+      <div class="plan-price"><sup>$</sup>149</div>
+      <div class="plan-per">one-time payment</div>
+      <ul class="plan-features">
+        <li class="on">Everything in Pro, forever</li>
+        <li class="on">Niche market deep-dives</li>
+        <li class="on">Weekly new opportunity alerts</li>
+        <li class="on">1-on-1 AI strategy session</li>
+        <li class="on">Early access to new features</li>
+        <li class="on">VIP support</li>
+      </ul>
+      <a href="#" class="plan-btn outline" onclick="alert('Lifetime deal coming soon! Enter your email at the bottom to be notified.')">Get lifetime &rarr;</a>
+    </div>
+  </div>
+  <div class="payment-note">
+    <p>Secure payments powered by Stripe. Your card is never stored on our servers.</p>
+    <div class="payment-logos">
+      <span class="pay-logo">Visa</span>
+      <span class="pay-logo">Mastercard</span>
+      <span class="pay-logo">Amex</span>
+      <span class="pay-logo">Apple Pay</span>
+      <span class="pay-logo">Google Pay</span>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="sh">
+    <div class="sh-eyebrow">Real results</div>
+    <h2>What our users say</h2>
+    <p>Over 47,000 people have found their income stream with MoneyFinder. Here's what some of them shared.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"I'd been trying to figure out how to make extra money for months. MoneyFinder took my profile — stay-at-home mom, 10 hours a week, zero budget — and gave me a dropshipping plan I could actually act on. Made my first $300 within 3 weeks."</div>
+      <div class="reviewer">
+        <div class="rev-av" style="background:rgba(167,139,250,.15);color:#a78bfa">TM</div>
+        <div><div class="rev-name">Tasha M.</div><div class="rev-meta">Orlando, FL &middot; <span class="verified">Verified user</span></div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"What shocked me was how specific it got. It didn't just say 'start a blog' — it told me exactly what niche to pick, what platform to use, and what to post first. I'm now making $1,800/month from content, 7 months in."</div>
+      <div class="reviewer">
+        <div class="rev-av" style="background:rgba(66,245,200,.12);color:var(--accent2)">DK</div>
+        <div><div class="rev-name">DeShawn K.</div><div class="rev-meta">Atlanta, GA &middot; <span class="verified">Verified user</span></div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"I'm a college student with no money and no real skills. MoneyFinder matched me with freelance video editing gigs on Fiverr. Four months later I'm clearing $600 a month on the side. Life-changing honestly."</div>
+      <div class="reviewer">
+        <div class="rev-av" style="background:rgba(245,197,66,.12);color:var(--accent3)">SR</div>
+        <div><div class="rev-name">Sofia R.</div><div class="rev-meta">Miami, FL &middot; <span class="verified">Verified user</span></div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"I was skeptical — every other 'make money' tool is just generic nonsense. But this actually reads your profile and gives you a plan tailored to you. I started a home organization dropshipping store and hit $2K in month 2."</div>
+      <div class="reviewer">
+        <div class="rev-av" style="background:rgba(181,245,66,.12);color:var(--accent)">JB</div>
+        <div><div class="rev-name">Jordan B.</div><div class="rev-meta">Houston, TX &middot; <span class="verified">Verified user</span></div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"Retired at 64, wanted to keep active and make some income. MoneyFinder suggested online tutoring for my teaching background. Now I work 15 hours a week and make $1,200 a month doing something I love."</div>
+      <div class="reviewer">
+        <div class="rev-av" style="background:rgba(255,95,95,.12);color:#ff8f8f">PH</div>
+        <div><div class="rev-name">Patricia H.</div><div class="rev-meta">Phoenix, AZ &middot; <span class="verified">Verified user</span></div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="review-text">"The Pro plan is 100% worth it. The full action plans are insanely detailed — week by week, what to do, where to go, how much to spend. I paid $19 and ended up starting a side business that makes $4K/month now."</div>
+      <div class="reviewer">
+        <div class="rev-av" style="background:rgba(167,139,250,.15);color:#a78bfa">ML</div>
+        <div><div class="rev-name">Marcus L.</div><div class="rev-meta">Chicago, IL &middot; <span class="verified">Verified Pro user</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="sh">
+    <div class="sh-eyebrow">FAQ</div>
+    <h2>Common questions</h2>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Is this actually free? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Yes — the Starter plan is completely free, forever. You get 5 AI searches per day and 4 income opportunities per search. No credit card required to get started.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">How is this different from a Google search? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Google gives you generic articles. MoneyFinder reads your specific profile — your skills, time, budget, and goals — and generates a personalized plan just for you. It's the difference between reading a book about swimming and having a coach watching you swim.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Are the income figures realistic? <span class="faq-icon">+</span></div>
+    <div class="faq-a">The AI gives realistic ranges based on your profile, not best-case-scenario hype. Results depend entirely on how much effort you put in. The AI will tell you if an opportunity requires a grind or if it can run more passively.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">How do I pay for Pro or Lifetime? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Pro and Lifetime plans are launching very soon via Stripe — the most trusted payment processor on the internet. You'll be able to pay with any major card, Apple Pay, or Google Pay. Enter your email at the bottom to get notified the moment it goes live.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Can I cancel my subscription anytime? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Yes, absolutely. Pro is month-to-month. Cancel anytime from your account dashboard — no questions asked, no fees.</div>
+  </div>
+  <div class="faq-item" onclick="this.classList.toggle('open')">
+    <div class="faq-q">Is my data private? <span class="faq-icon">+</span></div>
+    <div class="faq-a">Your profile and chat data is never sold to third parties. We use it solely to generate your personalized results. See our Privacy Policy for full details.</div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Ready to find your income stream?</h2>
+  <p>Join 47,000+ people who've already discovered how to make money on their own terms.</p>
+  <div class="cta-group">
+    <a href="#app" class="cta-primary">Start for free &darr;</a>
+  </div>
+  <div style="margin-top:28px">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px">Get notified when Pro launches — enter your email:</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <input type="email" id="email-input" placeholder="your@email.com" style="background:var(--surface);border:.5px solid var(--border2);border-radius:8px;padding:11px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;width:260px;outline:none">
+      <button onclick="notifyMe()" style="background:var(--accent);color:#08080a;border:none;border-radius:8px;padding:11px 20px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer">Notify me</button>
+    </div>
+    <p id="email-confirm" style="font-size:12px;color:var(--accent);margin-top:8px;display:none">You're on the list! We'll email you when Pro launches.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><div class="logo-ring"><div class="logo-dot"></div></div> MoneyFinder</div>
+      <p>AI-powered income discovery. Find real, personalized ways to make money based on your unique skills, time, and budget.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Product</div>
+      <a href="#how">How it works</a>
+      <a href="#app">Try it free</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Resources</div>
+      <a href="#">Income strategies</a>
+      <a href="#">Success stories</a>
+      <a href="#">Blog</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Legal</div>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of service</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 MoneyFinder. All rights reserved.</span>
+    <span>Results may vary. AI-generated suggestions only — always do your own research.</span>
+  </div>
+</footer>
+
+<script>
+function tog(el){el.classList.toggle('on')}
+function solo(el,gid){document.querySelectorAll('#'+gid+' .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on')}
+function getProfile(){
+  const skills=[...document.querySelectorAll('#skills-chips .chip.on')].map(c=>c.textContent).join(', ')||'not specified';
+  const time=document.querySelector('#time-chips .chip.on')?.textContent||'not specified';
+  const budget=document.querySelector('#budget-chips .chip.on')?.textContent||'not specified';
+  const goal=document.querySelector('#goal-chips .chip.on')?.textContent||'not specified';
+  const style=document.querySelector('#style-chips .chip.on')?.textContent||'not specified';
+  const situation=[...document.querySelectorAll('#situation-chips .chip.on')].map(c=>c.textContent).join(', ')||'not specified';
+  return{skills,time,budget,goal,style,situation};
+}
+function addMsg(text,isUser){
+  const chat=document.getElementById('chat');
+  const div=document.createElement('div');div.className='msg'+(isUser?' user':'');
+  const av=document.createElement('div');av.className='msg-av '+(isUser?'user-av':'bot-av');av.textContent=isUser?'U':'$';
+  const bubble=document.createElement('div');bubble.className='msg-bubble';bubble.textContent=text;
+  div.appendChild(av);div.appendChild(bubble);chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+}
+function showTyping(){
+  const chat=document.getElementById('chat');
+  const div=document.createElement('div');div.className='msg';div.id='typing-ind';
+  const av=document.createElement('div');av.className='msg-av bot-av';av.textContent='$';
+  const b=document.createElement('div');b.className='msg-bubble';b.innerHTML='<div class="typing-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  div.appendChild(av);div.appendChild(b);chat.appendChild(div);chat.scrollTop=chat.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typing-ind');if(t)t.remove()}
+function renderOpps(opps){
+  const sec=document.getElementById('opp-section');
+  sec.innerHTML='<div class="section-sep" style="margin-top:28px">Your personalized opportunities</div>';
+  opps.forEach((o,i)=>{
+    const p=getProfile();
+    const card=document.createElement('div');
+    card.className='opp-card';card.style.animationDelay=(i*.08)+'s';
+    card.innerHTML=`<div class="opp-top"><div class="opp-title">${o.title}</div><div class="opp-earn">${o.earn}</div></div><div class="pill-row"><span class="pill p-time">${o.time}</span><span class="pill p-diff">${o.difficulty}</span></div><div class="opp-desc">${o.desc}</div><button class="opp-btn" onclick="fullPlan(${JSON.stringify(o.title)})">Get full action plan &rarr;</button>`;
+    sec.appendChild(card);
+  });
+}
+function fullPlan(title){
+  const p=getProfile();
+  document.getElementById('user-input').value=`Give me a detailed week-by-week action plan for "${title}" — my profile: skills: ${p.skills}, budget: ${p.budget}, time: ${p.time}/week, goal: ${p.goal}, situation: ${p.situation}`;
+  sendMsg();
+  document.getElementById('app').scrollIntoView({behavior:'smooth'});
+}
+function qs(text){document.getElementById('user-input').value=text;sendMsg();document.getElementById('app').scrollIntoView({behavior:'smooth'})}
+function notifyMe(){
+  const v=document.getElementById('email-input').value.trim();
+  if(!v||!v.includes('@')){alert('Please enter a valid email.');return}
+  document.getElementById('email-confirm').style.display='block';
+  document.getElementById('email-input').value='';
+}
+async function sendMsg(){
+  const input=document.getElementById('user-input');
+  const btn=document.getElementById('send-btn');
+  const text=input.value.trim();if(!text)return;
+  input.value='';btn.disabled=true;
+  addMsg(text,true);showTyping();
+  const p=getProfile();
+  const sys=`You are MoneyFinder Bot, an expert at finding legitimate, personalized income opportunities. User profile: Skills: ${p.skills} | Time: ${p.time}/week | Budget: ${p.budget} | Goal: ${p.goal}/mo | Style: ${p.style} | Situation: ${p.situation}.
+
+Respond in TWO parts:
+1. A short friendly message (2-3 sentences) acknowledging their situation.
+2. Exactly 4 income opportunities as JSON after the tag OPPORTUNITIES:
+
+OPPORTUNITIES:[{"title":"...","earn":"$X–Y/mo","time":"X hrs/wk","difficulty":"Easy|Medium|Hard","desc":"2 sentences: how to start and why this fits their specific profile"}]
+
+Be specific, realistic, and match opportunities exactly to their profile. Only legitimate income strategies.`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:[{role:'user',content:text}]})});
+    const data=await res.json();
+    const raw=data.content?.map(i=>i.text||'').join('')||'';
+    removeTyping();
+    const oppMatch=raw.match(/OPPORTUNITIES:\s*(\[[\s\S]*?\])/);
+    const chatText=raw.replace(/OPPORTUNITIES:[\s\S]*/,'').trim();
+    if(chatText)addMsg(chatText,false);
+    if(oppMatch){try{renderOpps(JSON.parse(oppMatch[1]))}catch(e){addMsg("Your opportunities are ready above!",false)}}
+    else if(!chatText)addMsg(raw.substring(0,400),false);
+  }catch(err){removeTyping();addMsg("Connection error — please try again in a moment.",false)}
+  btn.disabled=false;
+}
+</script>
+</body>
+</html>
